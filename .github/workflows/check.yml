@@ -2,7 +2,6 @@
 name: Check the iPhone app
 on:
   workflow_dispatch:
-  push: { branches: [main], paths-ignore: ["**.md"] }
 concurrency: { group: check, cancel-in-progress: true }
 permissions: { contents: write }
 jobs:

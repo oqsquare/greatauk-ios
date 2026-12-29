@@ -1,33 +1,49 @@
 # Builds the real app and sends it to App Store Connect (TestFlight). Started by hand only. It never sends anything to App Review.
 name: Send to TestFlight
 on: { workflow_dispatch: {} }
-permissions: { contents: read }
+permissions: { contents: read, actions: read }
+concurrency: { group: send }
 jobs:
   send:
-    runs-on: macos-15
+    # Three lines at once: the first free Mac does the work, the others stop
+    strategy: { fail-fast: false, matrix: { mac: [macos-15, macos-26, macos-latest] } }
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 40
     env:
       KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ISSUER: ${{ secrets.ASC_ISSUER_ID }}
     steps:
+      - name: Am I the first Mac?
+        id: first
+        env: { GH_TOKEN: "${{ github.token }}", ME: "${{ matrix.mac }}" }
+        run: |
+          sleep $((RANDOM % 8))
+          W=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" --jq '[.jobs[]|select(.runner_name!=null and .runner_name!="")|select(.status=="in_progress" or .conclusion=="success")]|sort_by(.started_at,.id)|.[0].name')
+          echo "first: $W"; case "$W" in *"($ME)"*|"") echo "go=1" >> "$GITHUB_OUTPUT";; *) echo "Another Mac is doing it";; esac
       - uses: actions/checkout@v4
+        if: steps.first.outputs.go
       - name: Newest Xcode
+        if: steps.first.outputs.go
         run: |
           X=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1); sudo xcode-select -s "$X"; xcodebuild -version
           xcodebuild -version | grep -qE "Xcode (2[6-9]|[3-9][0-9])" || { echo "::error::Apple needs Xcode 26 or newer"; exit 1; }
       - run: brew install --quiet xcodegen && xcodegen generate
+        if: steps.first.outputs.go
       - name: Key
+        if: steps.first.outputs.go
         env: { ASC_KEY: "${{ secrets.ASC_KEY }}" }
         run: |
           test -n "$KEY_ID" && test -n "$ISSUER" && test -n "$ASC_KEY" || { echo "::error::The three Apple secrets are missing"; exit 1; }
           umask 077; printf '%s' "$ASC_KEY" > "$RUNNER_TEMP/asc.p8"
       - name: Build
+        if: steps.first.outputs.go
         run: |
           set -o pipefail
           xcodebuild archive -project GreatAuk.xcodeproj -scheme GreatAuk -configuration Release -destination 'generic/platform=iOS' -archivePath build/GreatAuk.xcarchive \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- AD_HOC_CODE_SIGNING_ALLOWED=YES PROVISIONING_PROFILE_SPECIFIER= | tee build.log | grep -E "error:|ARCHIVE" || (tail -60 build.log; exit 1)
           codesign -d --entitlements - build/GreatAuk.xcarchive/Products/Applications/GreatAuk.app
       - name: Send
+        if: steps.first.outputs.go
         run: |
           xcodebuild -exportArchive -archivePath build/GreatAuk.xcarchive -exportOptionsPlist Tools/export.plist -exportPath build/out \
             -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
