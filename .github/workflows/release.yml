@@ -41,6 +41,7 @@ jobs:
           set -o pipefail
           xcodebuild archive -project GreatAuk.xcodeproj -scheme GreatAuk -configuration Release -destination 'generic/platform=iOS' -archivePath build/GreatAuk.xcarchive \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- AD_HOC_CODE_SIGNING_ALLOWED=YES PROVISIONING_PROFILE_SPECIFIER= | tee build.log | grep -E "error:|ARCHIVE" || (tail -60 build.log; exit 1)
+          plutil -extract UIDeviceFamily json -o - build/GreatAuk.xcarchive/Products/Applications/GreatAuk.app/Info.plist | grep -qx '\[1\]' || { echo "::error::Not iPhone only"; exit 1; }
           codesign -d --entitlements - build/GreatAuk.xcarchive/Products/Applications/GreatAuk.app
       - name: Send
         if: steps.first.outputs.go
