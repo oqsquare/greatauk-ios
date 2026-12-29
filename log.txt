@@ -1,0 +1,80 @@
+2026-12-29 17:08:27.039 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=7, frameID=4294967297, resourceID=27 SubResourceLoader::didFinishLoading
+2026-12-29 17:08:27.112 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=29] WebResourceLoader::didReceiveResponse: (httpStatusCode=200)
+2026-12-29 17:08:27.322 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=26] WebResourceLoader::didReceiveResponse: (httpStatusCode=200)
+2026-12-29 17:08:27.333 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=28] WebResourceLoader::didReceiveResponse: (httpStatusCode=200)
+2026-12-29 17:08:27.339 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=26] WebResourceLoader::didReceiveData: Started receiving data
+2026-12-29 17:08:27.341 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=26] WebResourceLoader::didFinishResourceLoad: (length=29385)
+2026-12-29 17:08:27.341 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=7, frameID=4294967297, resourceID=26 SubResourceLoader::didFinishLoading
+2026-12-29 17:08:27.435 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=28] WebResourceLoader::didReceiveData: Started receiving data
+2026-12-29 17:08:27.435 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=28] WebResourceLoader::didFinishResourceLoad: (length=73431)
+2026-12-29 17:08:27.435 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=7, frameID=4294967297, resourceID=28 SubResourceLoader::didFinishLoading
+2026-12-29 17:08:27.441 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=29] WebResourceLoader::didReceiveData: Started receiving data
+2026-12-29 17:08:27.441 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=29] WebResourceLoader::didFinishResourceLoad: (length=752504)
+2026-12-29 17:08:27.441 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=7, frameID=4294967297, resourceID=29 SubResourceLoader::didFinishLoading
+2026-12-29 17:08:27.583 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [pageID=7, frameID=4294967297, resourceID=30] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-29 17:08:27.583 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=7, frameID=4294967297, resourceID=30 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-29 17:08:27.583 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=7, resourceID=7] WebLoaderStrategy::scheduleLoad: URL will be scheduled with the NetworkProcess
+2026-12-29 17:08:27.583 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=7, resourceID=7] WebLoaderStrategy::scheduleLoad: Resource is being scheduled with the NetworkProcess (priority=2, existingNetworkResourceLoadIdentifierToResume=0)
+2026-12-29 17:08:27.583 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=30] WebResourceLoader::WebResourceLoader
+2026-12-29 17:08:27.584 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ProcessSuspension] WebContent[4801]: [webPageID=7] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=1, new=0, old=1)
+2026-12-29 17:08:27.591 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Layout] WebContent[4801]: [pageID=7, frameID=4294967297, isMainFrame=1] LocalFrameView::fireLayoutRelatedMilestonesIfNeeded: Firing first visually non-empty layout milestone on the main frame
+2026-12-29 17:08:27.592 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Layout] WebContent[4801]: [webFrameID=4294967297, webPageID=7] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidFirstLayoutForFrame
+2026-12-29 17:08:27.592 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Layout] WebContent[4801]: [webFrameID=4294967297, webPageID=7] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstLayout, DidFirstVisuallyNonEmptyLayout)
+2026-12-29 17:08:27.592 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Layout] WebContent[4801]: [webFrameID=4294967297, webPageID=7] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidFirstVisuallyNonEmptyLayoutForFrame
+2026-12-29 17:08:27.592 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Layout] WebContent[4801]: [webFrameID=4294967297, webPageID=7] WebLocalFrameLoaderClient::completePageTransitionIfNeeded: dispatching didCompletePageTransition
+2026-12-29 17:08:27.593 Df GreatAuk[4796:4b75] [com.apple.WebKit:Loading] 0x103844a18 - [pageProxyID=6, webPageID=7, PID=4801] WebPageProxy::didFinishDocumentLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-29 17:08:27.594 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=7 frameID=4294967297 isMainFrame=1] FrameLoader::setState: main frame load completed
+2026-12-29 17:08:27.594 Df GreatAuk[4796:4bd9] [com.apple.WebKit:PerformanceLogging] WebContent[4801]: Memory usage info dump at MainFrameLoadCompleted:
+2026-12-29 17:08:27.594 Df GreatAuk[4796:4bd9] [com.apple.WebKit:PerformanceLogging] WebContent[4801]:   page_count: 1
+2026-12-29 17:08:27.594 Df GreatAuk[4796:4bd9] [com.apple.WebKit:PerformanceLogging] WebContent[4801]:   backforward_cache_page_count: 0
+2026-12-29 17:08:27.594 Df GreatAuk[4796:4bd9] [com.apple.WebKit:PerformanceLogging] WebContent[4801]:   document_count: 1
+2026-12-29 17:08:27.594 Df GreatAuk[4796:4bd9] [com.apple.WebKit:PerformanceLogging] WebContent[4801]:   javascript_gc_heap_capacity_mb: 1
+2026-12-29 17:08:27.594 Df GreatAuk[4796:4bd9] [com.apple.WebKit:PerformanceLogging] WebContent[4801]:   javascript_gc_heap_extra_memory_size_mb: 0
+2026-12-29 17:08:27.594 Df GreatAuk[4796:4bd9] [com.apple.WebKit:PerformanceLogging] WebContent[4801]:   internal_mb: 21
+2026-12-29 17:08:27.594 Df GreatAuk[4796:4bd9] [com.apple.WebKit:PerformanceLogging] WebContent[4801]:   compressed_mb: 2
+2026-12-29 17:08:27.595 Df GreatAuk[4796:4bd9] [com.apple.WebKit:PerformanceLogging] WebContent[4801]:   phys_footprint_mb: 25
+2026-12-29 17:08:27.595 Df GreatAuk[4796:4bd9] [com.apple.WebKit:PerformanceLogging] WebContent[4801]:   resident_size_mb: 150
+2026-12-29 17:08:27.595 Df GreatAuk[4796:4bd9] [com.apple.WebKit:PerformanceLogging] WebContent[4801]:   virtual_size_mb: 419238
+2026-12-29 17:08:27.595 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: ProgressTracker::progressCompleted: frameID 4294967297, value 0.477935, tracked frames 1, originating frameID 4294967297, isMainLoad 1
+2026-12-29 17:08:27.595 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: ProgressTracker::finalProgressComplete: value 0.477935, tracked frames 0, originating frameID 4294967297, isMainLoad 1, isMainLoadProgressing 0
+2026-12-29 17:08:27.595 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=7 frameID=4294967297 isMainFrame=1] FrameLoader::checkLoadCompleteForThisFrame: Finished frame load
+2026-12-29 17:08:27.598 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Layout] WebContent[4801]: [webFrameID=4294967297, webPageID=7] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstMeaningfulPaint)
+2026-12-29 17:08:27.642 Df GreatAuk[4796:4b75] [com.apple.WebKit:Loading] 0x103844a18 - [pageProxyID=6, webPageID=7, PID=4801] WebPageProxy::didFinishLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-29 17:08:27.642 Df GreatAuk[4796:4b75] [com.apple.WebKit:ProcessSuspension] 0x111114100 - NavigationState will release its process network assertion soon because the page load completed
+2026-12-29 17:08:27.659 Df GreatAuk[4796:4b75] [com.apple.xpc:connection] [0x103118360] activating connection: mach=true listener=false peer=false name=com.apple.ScreenTimeAgent
+2026-12-29 17:08:27.689 E  GreatAuk[4796:4b75] [com.apple.WebKit:ResourceLoadStatistics] Failed to request restricted opener domains from WebPrivacy
+2026-12-29 17:08:27.733 Df GreatAuk[4796:4b75] [com.apple.WebKit:ScreenTime] Screen Time has updated to use the system shield for any blocked URL.
+2026-12-29 17:08:27.875 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=30] WebResourceLoader::didReceiveResponse: (httpStatusCode=200)
+2026-12-29 17:08:27.876 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=30] WebResourceLoader::didReceiveData: Started receiving data
+2026-12-29 17:08:27.876 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=30] WebResourceLoader::didFinishResourceLoad: (length=503)
+2026-12-29 17:08:27.876 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=7, frameID=4294967297, resourceID=30 SubResourceLoader::didFinishLoading
+2026-12-29 17:08:27.891 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [pageID=7, frameID=4294967297, resourceID=32] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-29 17:08:27.891 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=7, frameID=4294967297, resourceID=32 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-29 17:08:27.891 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=7, resourceID=7] WebLoaderStrategy::scheduleLoad: URL will be scheduled with the NetworkProcess
+2026-12-29 17:08:27.891 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=7, resourceID=7] WebLoaderStrategy::scheduleLoad: Resource is being scheduled with the NetworkProcess (priority=1, existingNetworkResourceLoadIdentifierToResume=0)
+2026-12-29 17:08:27.891 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=32] WebResourceLoader::WebResourceLoader
+2026-12-29 17:08:27.970 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=32] WebResourceLoader::didReceiveResponse: (httpStatusCode=200)
+2026-12-29 17:08:27.970 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=32] WebResourceLoader::didReceiveData: Started receiving data
+2026-12-29 17:08:28.001 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [webPageID=7, frameID=4294967297, resourceID=32] WebResourceLoader::didFinishResourceLoad: (length=1377)
+2026-12-29 17:08:28.001 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=7, frameID=4294967297, resourceID=32 SubResourceLoader::didFinishLoading
+2026-12-29 17:08:28.003 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=0 frameID=8589934593 isMainFrame=1] FrameLoader::setPolicyDocumentLoader: Setting policy document loader to 4547424256 (was 0)
+2026-12-29 17:08:28.003 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [pageID=0, frameID=8589934593, isMainFrame=1] DocumentLoader::attachToFrame
+2026-12-29 17:08:28.003 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=0 frameID=8589934593 isMainFrame=1] FrameLoader::setProvisionalDocumentLoader: Setting provisional document loader to 4547424256 (was 0)
+2026-12-29 17:08:28.003 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=0 frameID=8589934593 isMainFrame=1] FrameLoader::setDocumentLoader: Setting document loader to 4547424256 (was 0)
+2026-12-29 17:08:28.003 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=0 frameID=8589934593 isMainFrame=1] FrameLoader::transitionToCommitted: Clearing provisional document loader (m_provisionalDocumentLoader=4547424256)
+2026-12-29 17:08:28.003 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=0 frameID=8589934593 isMainFrame=1] FrameLoader::setProvisionalDocumentLoader: Setting provisional document loader to 0 (was 4547424256)
+2026-12-29 17:08:28.006 Df GreatAuk[4796:4bd9] [com.apple.WebKit:Network] WebContent[4801]: [pageID=0, frameID=8589934593, isMainFrame=1] DocumentLoader::startLoadingMainResource: Returning empty document
+2026-12-29 17:08:28.006 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=0 frameID=8589934593 isMainFrame=1] FrameLoader::setPolicyDocumentLoader: Setting policy document loader to 0 (was 4547424256)
+2026-12-29 17:08:28.007 Df GreatAuk[4796:4bd9] [com.apple.WebKit:ResourceLoading] WebContent[4801]: [pageID=0 frameID=8589934593 isMainFrame=1] FrameLoader::setState: main frame load completed
+2026-12-29 17:08:30.643 Df GreatAuk[4796:4b75] [com.apple.WebKit:ProcessSuspension] 0x111114100 NavigationState is releasing background process assertion because a page load completed
+2026-12-29 17:08:30.643 Df GreatAuk[4796:4b75] [com.apple.WebKit:ProcessSuspension] 0x1110c42d0 - [PID=4801, throttler=0x1110a0150] ProcessThrottler::Activity::invalidate: Ending background activity / 'Page Load'
+2026-12-29 17:08:37.594 Df GreatAuk[4796:4bd9] [com.apple.WebKit:PerformanceLogging] WebContent[4801]: PerformanceMonitor::measurePostLoadMemoryUsage: Process was using 24977152 bytes of memory after the page load.
+2026-12-29 17:08:42.597 Df GreatAuk[4796:4bd9] [com.apple.WebKit:PerformanceLogging] WebContent[4801]: PerformanceMonitor::measurePostLoadCPUUsage: Process was using 0.1% CPU after the page load.
+2026-12-29 17:08:57.425 Df GreatAuk[4796:4b75] [com.apple.runningboard:process] Hit the server for a process handle 1bea8dbe000012bc that resolved to: [app<org.greatauk.app((null))>:4796]
+2026-12-29 17:08:57.426 Df GreatAuk[4796:4b75] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:org.greatauk.app-default  persistentID: DF03CA17-965A-4C39-8342-F2B0F9C81E27
+2026-12-29 17:08:57.426 Df GreatAuk[4796:4b75] [com.apple.UIKit:InterfaceStyle] Scene did update interface style to 2, <UIWindowScene: 0x102f0c140> (DF03CA17-965A-4C39-8342-F2B0F9C81E27)
+2026-12-29 17:08:57.479 Df GreatAuk[4796:4b75] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x102f0c140> (DF03CA17-965A-4C39-8342-F2B0F9C81E27)
+2026-12-29 17:08:57.489 Df GreatAuk[4796:4b75] [com.apple.UIKit:InterfaceStyle] Push traits update to screen for new style 2, <UIWindowScene: 0x102f0c140> (DF03CA17-965A-4C39-8342-F2B0F9C81E27)
+2026-12-29 17:08:57.498 Df GreatAuk[4796:4b75] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:org.greatauk.app-default  persistentID: DF03CA17-965A-4C39-8342-F2B0F9C81E27
+2026-12-29 17:08:58.506 Df GreatAuk[4796:4b75] [com.apple.UIKit:EventEnvironment] Enqueuing clear events of window: <_UIWindowSceneUserInterfaceStyleAnimationSnapshotWindow: 0x10311ea70>; contextId: 0x15A9C501
+2026-12-29 17:08:58.507 Df GreatAuk[4796:4b75] [com.apple.UIKit:EventEnvironment] Performing clear events of window: <_UIWindowSceneUserInterfaceStyleAnimationSnapshotWindow: 0x10311ea70>; contextId: 0x0
