@@ -1,0 +1,31 @@
+# Builds the real app and sends it to App Store Connect (TestFlight). Started by hand only. It never sends anything to App Review.
+name: Send to TestFlight
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  send:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install --quiet xcodegen && xcodegen generate
+      - name: Key
+        env: { ASC_KEY: "${{ secrets.ASC_KEY }}" }
+        run: |
+          test -n "$KEY_ID" && test -n "$ISSUER" && test -n "$ASC_KEY" || { echo "::error::The three Apple secrets are missing"; exit 1; }
+          umask 077; printf '%s' "$ASC_KEY" > "$RUNNER_TEMP/asc.p8"
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild archive -project GreatAuk.xcodeproj -scheme GreatAuk -configuration Release -destination 'generic/platform=iOS' -archivePath build/GreatAuk.xcarchive \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- AD_HOC_CODE_SIGNING_ALLOWED=YES PROVISIONING_PROFILE_SPECIFIER= | tee build.log | grep -E "error:|ARCHIVE" || (tail -60 build.log; exit 1)
+          codesign -d --entitlements - build/GreatAuk.xcarchive/Products/Applications/GreatAuk.app
+      - name: Send
+        run: |
+          xcodebuild -exportArchive -archivePath build/GreatAuk.xcarchive -exportOptionsPlist Tools/export.plist -exportPath build/out \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/asc.p8"

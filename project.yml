@@ -1,0 +1,59 @@
+name: GreatAuk
+options:
+  bundleIdPrefix: org.greatauk
+  deploymentTarget: { iOS: "16.0" }
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: 82832L3C46
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  GreatAuk:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.greatauk.app
+        PRODUCT_NAME: GreatAuk
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+    entitlements:
+      path: App/GreatAuk.entitlements
+      properties:
+        aps-environment: production
+        com.apple.developer.applesignin: [Default]
+        com.apple.developer.associated-domains: ["applinks:greatauk.org"]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Great Auk
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UILaunchScreen: { UIColorName: Paper, UIImageName: LaunchMark }
+        NSCameraUsageDescription: Great Auk uses the camera only when you choose to take a photo, for example of a job, a receipt or your pet.
+        NSLocationWhenInUseUsageDescription: Great Auk uses your location only when you choose to share where you are during a job.
+        NSFaceIDUsageDescription: Great Auk uses Face ID only if you turn on the app lock.
+        NSPhotoLibraryAddUsageDescription: Great Auk saves a picture to your photos only when you choose to.
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        UIApplicationShortcutItems:
+          - { UIApplicationShortcutItemType: "#ask", UIApplicationShortcutItemTitle: Ask for help, UIApplicationShortcutItemIconSymbolName: plus.circle }
+          - { UIApplicationShortcutItemType: "#people", UIApplicationShortcutItemTitle: My people, UIApplicationShortcutItemIconSymbolName: person.2 }
+          - { UIApplicationShortcutItemType: "#status", UIApplicationShortcutItemTitle: Change my status, UIApplicationShortcutItemIconSymbolName: hand.wave }
+schemes:
+  GreatAuk:
+    build: { targets: { GreatAuk: all } }
+    run: { config: Debug }
+    archive: { config: Release }
