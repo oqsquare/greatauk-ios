@@ -2,9 +2,9 @@
 name: Check the iPhone app
 on:
   workflow_dispatch:
-  push: { paths-ignore: ["**.md"] }
+  push: { branches: [main], paths-ignore: ["**.md"] }
 concurrency: { group: check, cancel-in-progress: true }
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   check:
     runs-on: macos-15
@@ -32,6 +32,11 @@ jobs:
           xcrun simctl ui "$ID" appearance dark; sleep 4
           xcrun simctl io "$ID" screenshot shots/dark.png
           xcrun simctl spawn "$ID" log show --last 1m --predicate 'process == "GreatAuk"' --style compact | tail -80 > shots/log.txt || true
-      - uses: actions/upload-artifact@v4
+      - name: Keep the pictures
         if: always()
-        with: { name: pictures, path: "shots\nbuild.log", retention-days: 7 }
+        run: |
+          mkdir -p shots; for f in shots/*.png; do [ -f "$f" ] && sips -Z 1100 "$f" >/dev/null; done
+          grep "warning:" build.log | sort -u | head -40 > shots/warnings.txt || true
+          cd shots && git init -q -b pictures && git add . && git -c user.name=mac -c user.email=mac@localhost commit -qm "Pictures of ${GITHUB_SHA::7}"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$T" | base64)" push -qf "https://github.com/$GITHUB_REPOSITORY" pictures
+        env: { T: "${{ github.token }}" }

@@ -4,7 +4,7 @@ on: { workflow_dispatch: {} }
 permissions: { contents: read }
 jobs:
   send:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 40
     env:
       KEY_ID: ${{ secrets.ASC_KEY_ID }}
